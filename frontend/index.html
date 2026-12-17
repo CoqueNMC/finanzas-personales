@@ -67,19 +67,22 @@
     <div id="screen-profile" class="screen">
       <div class="card" style="max-width:480px;">
         <div class="section-title mb16">Cambiar contraseña</div>
+        <form id="form-change-password" autocomplete="on">
+        <input type="email" id="cp-username" autocomplete="username" hidden>
         <div class="form-group">
           <label class="form-label">Contraseña actual</label>
-          <input class="form-input" type="password" id="cp-current" placeholder="••••••••">
+          <input class="form-input" type="password" id="cp-current" placeholder="••••••••" autocomplete="current-password">
         </div>
         <div class="form-group">
           <label class="form-label">Nueva contraseña</label>
-          <input class="form-input" type="password" id="cp-new" placeholder="Mínimo 6 caracteres">
+          <input class="form-input" type="password" id="cp-new" placeholder="Mínimo 6 caracteres" autocomplete="new-password">
         </div>
         <div class="form-group">
           <label class="form-label">Confirmar nueva contraseña</label>
-          <input class="form-input" type="password" id="cp-confirm" placeholder="Repite la nueva contraseña">
+          <input class="form-input" type="password" id="cp-confirm" placeholder="Repite la nueva contraseña" autocomplete="new-password">
         </div>
-        <button class="btn-primary" id="btn-change-password">Actualizar contraseña</button>
+        <button type="submit" class="btn-primary" id="btn-change-password">Actualizar contraseña</button>
+        </form>
       </div>
     </div>
     <!-- DASHBOARD -->

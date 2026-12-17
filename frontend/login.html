@@ -243,6 +243,14 @@ if (sessionStorage.getItem("auth_token")) {
 // Verificar si viene con token de reset
 const resetToken = new URLSearchParams(window.location.search).get("token");
 if (resetToken) showTab("reset");
+// Enter en cualquier campo ejecuta la acción de la pestaña activa
+const ENTER_ACTIONS = { "tab-login": "doLogin", "tab-register": "doRegister", "tab-forgot": "doForgot", "tab-reset": "doReset" };
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Enter" || e.target.tagName !== "INPUT") return;
+  const tab = e.target.closest('[id^="tab-"]');
+  const fn = tab && ENTER_ACTIONS[tab.id];
+  if (fn) { e.preventDefault(); window[fn](); }
+});
 </script>
 </body>
 </html>

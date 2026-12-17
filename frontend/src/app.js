@@ -72,7 +72,9 @@ class App {
       }
 
     if (page === "profile") {
-      document.getElementById("btn-change-password").onclick = async () => {
+      document.getElementById("cp-username").value = JSON.parse(sessionStorage.getItem("auth_user") || "{}").email ?? "";
+      document.getElementById("form-change-password").onsubmit = async (e) => {
+        e.preventDefault();
         const current = document.getElementById("cp-current").value;
         const newPass = document.getElementById("cp-new").value;
         const confirm = document.getElementById("cp-confirm").value;
